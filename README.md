@@ -1,12 +1,19 @@
 # Freeipapi Geocoder provider
 
-This is the Freeipapi provider from the PHP Geocoder. This is a **READ ONLY** repository. See the
-[main repo](https://github.com/geocoder-php/Geocoder) for information and documentation.
+This is the Freeipapi provider from the PHP Geocoder.
 
 ### Install
 
 ```bash
 composer require szekeresa/geocoder-freeipapi-provider
+```
+
+### Usage
+
+```php
+$httpClient = new \Http\Discovery\Psr18Client();
+
+$provider = new Geocoder\Provider\Freeipapi\Freeipapi($httpClient);
 ```
 
 ### Contribute
