@@ -1,6 +1,6 @@
 {
   "name": "szekeresa/geocoder-freeipapi-provider",
-  "description": "Geocoder Freeipapi adapter",
+  "description": "Geocoder FreeIPAPI adapter",
   "keywords": [],
   "homepage": "http://geocoder-php.org/Geocoder/",
   "license": "MIT",
@@ -30,7 +30,7 @@
   },
   "autoload": {
     "psr-4": {
-      "Geocoder\\Provider\\Freeipapi\\": ""
+      "Geocoder\\Provider\\FreeIPAPI\\": ""
     },
     "exclude-from-classmap": [
       "/Tests/"

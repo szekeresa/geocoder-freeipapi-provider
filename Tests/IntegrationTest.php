@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Geocoder\Provider\Freeipapi\Tests;
+namespace Geocoder\Provider\FreeIPAPI\Tests;
 
 use Psr\Http\Client\ClientInterface;
-use Geocoder\Provider\Freeipapi\Freeipapi;
+use Geocoder\Provider\FreeIPAPI\FreeIPAPI;
 use Geocoder\IntegrationTest\ProviderIntegrationTest;
 
 class IntegrationTest extends ProviderIntegrationTest
@@ -18,7 +18,7 @@ class IntegrationTest extends ProviderIntegrationTest
 
     protected function createProvider(ClientInterface $httpClient)
     {
-        return new Freeipapi($httpClient);
+        return new FreeIPAPI($httpClient);
     }
 
     protected function getCacheDir(): string

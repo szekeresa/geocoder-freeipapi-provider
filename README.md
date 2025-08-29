@@ -1,6 +1,6 @@
-# Freeipapi Geocoder provider
+# FreeIPAPI Geocoder provider
 
-This is the Freeipapi provider from the PHP Geocoder.
+This is the FreeIPAPI provider from the PHP Geocoder.
 
 ### Install
 
@@ -13,7 +13,7 @@ composer require szekeresa/geocoder-freeipapi-provider
 ```php
 $httpClient = new \Http\Discovery\Psr18Client();
 
-$provider = new Geocoder\Provider\Freeipapi\Freeipapi($httpClient);
+$provider = new Geocoder\Provider\FreeIPAPI\FreeIPAPI($httpClient);
 ```
 
 ### Contribute

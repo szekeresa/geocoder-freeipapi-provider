@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Geocoder\Provider\Freeipapi\Tests;
+namespace Geocoder\Provider\FreeIPAPI\Tests;
 
 use Geocoder\Location;
 use Geocoder\Query\GeocodeQuery;
 use Geocoder\Query\ReverseQuery;
 use Geocoder\IntegrationTest\BaseTestCase;
-use Geocoder\Provider\Freeipapi\Freeipapi;
+use Geocoder\Provider\FreeIPAPI\FreeIPAPI;
 
-class FreeipapiTest extends BaseTestCase
+class FreeIPAPITest extends BaseTestCase
 {
     protected function getCacheDir(): string
     {
@@ -19,32 +19,32 @@ class FreeipapiTest extends BaseTestCase
 
     public function testGetName(): void
     {
-        $provider = new Freeipapi($this->getMockedHttpClient());
+        $provider = new FreeIPAPI($this->getMockedHttpClient());
         $this->assertEquals('freeipapi', $provider->getName());
     }
 
     public function testGeocodeWithRandomString(): void
     {
         $this->expectException(\Geocoder\Exception\UnsupportedOperation::class);
-        $this->expectExceptionMessage('The Freeipapi provider does not support street addresses, only IP addresses.');
+        $this->expectExceptionMessage('The FreeIPAPI provider does not support street addresses, only IP addresses.');
 
-        $provider = new Freeipapi($this->getMockedHttpClient());
+        $provider = new FreeIPAPI($this->getMockedHttpClient());
         $provider->geocodeQuery(GeocodeQuery::create('foobar'));
     }
 
     public function testGeocodeWithAddress(): void
     {
         $this->expectException(\Geocoder\Exception\UnsupportedOperation::class);
-        $this->expectExceptionMessage('The Freeipapi provider does not support street addresses, only IP addresses.');
+        $this->expectExceptionMessage('The FreeIPAPI provider does not support street addresses, only IP addresses.');
 
-        $provider = new Freeipapi($this->getMockedHttpClient());
+        $provider = new FreeIPAPI($this->getMockedHttpClient());
         $provider->geocodeQuery(GeocodeQuery::create('10 avenue Gambetta, Paris, France'));
     }
 
     /** @dataProvider provideLocalhostIps */
     public function testGeocodeWithLocalhost(string $localhostIp): void
     {
-        $provider = new Freeipapi($this->getMockedHttpClient());
+        $provider = new FreeIPAPI($this->getMockedHttpClient());
         $results = $provider->geocodeQuery(GeocodeQuery::create($localhostIp));
 
         $this->assertInstanceOf(\Geocoder\Model\AddressCollection::class, $results);
@@ -76,13 +76,13 @@ class FreeipapiTest extends BaseTestCase
     {
         $this->expectException(\Geocoder\Exception\InvalidServerResponse::class);
 
-        $provider = new Freeipapi($this->getMockedHttpClient());
+        $provider = new FreeIPAPI($this->getMockedHttpClient());
         $provider->geocodeQuery(GeocodeQuery::create('74.125.45.100'));
     }
 
     public function testGeocodeWithRealIPv4(): void
     {
-        $provider = new Freeipapi($this->getHttpClient());
+        $provider = new FreeIPAPI($this->getHttpClient());
         $results = $provider->geocodeQuery(GeocodeQuery::create('74.125.45.100'));
 
         $this->assertInstanceOf(\Geocoder\Model\AddressCollection::class, $results);
@@ -104,7 +104,7 @@ class FreeipapiTest extends BaseTestCase
 
     public function testGeocodeWithRealIPv6(): void
     {
-        $provider = new Freeipapi($this->getHttpClient());
+        $provider = new FreeIPAPI($this->getHttpClient());
         $results = $provider->geocodeQuery(GeocodeQuery::create('2601:9:7680:363:75df:f491:6f85:352f'));
 
         $this->assertInstanceOf(\Geocoder\Model\AddressCollection::class, $results);
@@ -125,9 +125,9 @@ class FreeipapiTest extends BaseTestCase
     public function testReverse(): void
     {
         $this->expectException(\Geocoder\Exception\UnsupportedOperation::class);
-        $this->expectExceptionMessage('The Freeipapi provider is not able to do reverse geocoding.');
+        $this->expectExceptionMessage('The FreeIPAPI provider is not able to do reverse geocoding.');
 
-        $provider = new Freeipapi($this->getMockedHttpClient());
+        $provider = new FreeIPAPI($this->getMockedHttpClient());
         $provider->reverseQuery(ReverseQuery::fromCoordinates(0, 0));
     }
 }
