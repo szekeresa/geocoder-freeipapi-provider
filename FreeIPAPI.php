@@ -26,7 +26,7 @@ final class FreeIPAPI extends AbstractHttpProvider implements Provider
     /**
      * @var string
      */
-    public const ENDPOINT_URL = 'https://free.freeipapi.com/api/json/%s';
+    public const ENDPOINT_URL = 'https://free.freeipapi.com/api/v1/json/%s';
 
     public function geocodeQuery(GeocodeQuery $query): Collection
     {
